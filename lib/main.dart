@@ -24,9 +24,7 @@ class MyApp extends StatelessWidget {
               label: "Settings",
             ),
           ],
-          onDestinationSelected: (int value) {
-            print(value);
-          },
+          onDestinationSelected: (int value) {},
           selectedIndex: 0,
         ),
         drawer: Drawer(backgroundColor: Colors.grey[300]),
