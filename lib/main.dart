@@ -24,8 +24,8 @@ class MyApp extends StatelessWidget {
               Text(
                 "Recent Triggers",
                 style: TextStyle(
-                  fontSize: 30,
-                  fontWeight: FontWeight.normal,
+                  fontSize: 25,
+                  fontWeight: FontWeight.bold,
                   letterSpacing: -1.0,
                 ),
               ),
@@ -52,6 +52,8 @@ class MyApp extends StatelessWidget {
                           ),
                         ],
                       ),
+                      Container(width: 60),
+                      Icon(Icons.loop),
                     ],
                   ),
                 ),
@@ -79,6 +81,8 @@ class MyApp extends StatelessWidget {
                           ),
                         ],
                       ),
+                      Container(width: 25),
+                      Icon(Icons.loop),
                     ],
                   ),
                 ),
