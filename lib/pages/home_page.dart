@@ -110,7 +110,45 @@ class _HomePageState extends State<HomePage> {
                         ),
                         height: 165.0,
                         width: 180.0,
-                        child: Center(child: Text("Trigger Jobs")),
+                        child: Padding(
+                          padding: const EdgeInsets.all(15.0),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              CircleAvatar(
+                                radius: 24.0,
+                                backgroundColor: Colors.grey.withValues(
+                                  alpha: 0.4,
+                                ),
+                                child: Icon(
+                                  Icons.directions_run,
+                                  color: Colors.grey[200],
+                                ),
+                              ),
+                              SizedBox(height: 40.0),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    "Trigger Jobs",
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.w500,
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                  Text(
+                                    "Execute or rerun jobs",
+                                    style: TextStyle(
+                                      fontSize: 12.0,
+                                      color: Colors.grey[700],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
                       // Alerts
                       Container(
@@ -120,10 +158,43 @@ class _HomePageState extends State<HomePage> {
                         ),
                         height: 165.0,
                         width: 180.0,
-                        child: Center(
-                          child: Text(
-                            "Alerts",
-                            style: TextStyle(color: Colors.white),
+                        child: Padding(
+                          padding: const EdgeInsets.all(15.0),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              CircleAvatar(
+                                radius: 24.0,
+                                backgroundColor: Colors.grey.withValues(
+                                  alpha: 0.4,
+                                ),
+                                child: Icon(
+                                  Icons.notifications,
+                                  color: Colors.grey[200],
+                                ),
+                              ),
+                              SizedBox(height: 40.0),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    "View Alerts",
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.w500,
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                  Text(
+                                    "See alerts from jobs",
+                                    style: TextStyle(
+                                      fontSize: 12.0,
+                                      color: Colors.grey[400],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
                           ),
                         ),
                       ),
