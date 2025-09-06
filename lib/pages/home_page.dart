@@ -15,8 +15,8 @@ class _HomePageState extends State<HomePage> {
       appBar: AppBar(
         title: Text("trgr", style: GoogleFonts.dmSerifDisplay(fontSize: 26.0)),
         leading: IconButton(
-          tooltip: 'Light Mode',
-          icon: Icon(Icons.light_mode_outlined),
+          tooltip: 'Help',
+          icon: Icon(Icons.help_outline),
           onPressed: () => {},
           style: IconButton.styleFrom(
             padding: EdgeInsetsGeometry.only(left: 20.0),
@@ -39,11 +39,11 @@ class _HomePageState extends State<HomePage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(height: 20.0),
+            SizedBox(height: 10.0),
             // Greeting
             Text(
-              "Hello, Esray",
-              style: TextStyle(fontSize: 35.0, fontWeight: FontWeight.w500),
+              "Hello, Brenda",
+              style: TextStyle(fontSize: 35.0, fontWeight: FontWeight.w600),
             ),
             // Message Below Greeting
             Text(
@@ -203,7 +203,26 @@ class _HomePageState extends State<HomePage> {
                 ),
               ],
             ),
+            SizedBox(height: 30.0),
+
             // Recent Executions
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  "Recent Executions",
+                  style: TextStyle(fontSize: 18.0, fontWeight: FontWeight.w600),
+                ),
+                Text(
+                  "See All",
+                  style: TextStyle(
+                    color: Colors.grey[700],
+                    fontSize: 18.0,
+                    fontWeight: FontWeight.w200,
+                  ),
+                ),
+              ],
+            ),
           ],
         ),
       ),
