@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import './pages/lambdas.dart';
+import 'package:trgr_app/pages/home_page.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 void main() {
   runApp(const MyApp());
@@ -19,7 +20,8 @@ class _MyAppState extends State<MyApp> {
     return MaterialApp(
       title: 'trgr',
       debugShowCheckedModeBanner: false,
-      home: TriggerLambdas(),
+      home: HomePage(),
+      theme: ThemeData(fontFamily: GoogleFonts.poppins().fontFamily),
     );
   }
 }
