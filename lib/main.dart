@@ -1,6 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:trgr_app/pages/home_page.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:trgr_app/pages/home_page.dart';
+import 'package:trgr_app/pages/alerts_page.dart';
+import 'package:trgr_app/pages/help_page.dart';
+import 'package:trgr_app/pages/logs_page.dart';
+import 'package:trgr_app/pages/profile_page.dart';
+import 'package:trgr_app/pages/recent_execs_page.dart';
+import 'package:trgr_app/pages/trigger_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -22,6 +28,14 @@ class _MyAppState extends State<MyApp> {
       debugShowCheckedModeBanner: false,
       home: HomePage(),
       theme: ThemeData(fontFamily: GoogleFonts.poppins().fontFamily),
+      routes: {
+        '/logsPage': (context) => LogsPage(),
+        '/triggerPage': (context) => TriggerPage(),
+        '/alertsPage': (context) => AlertsPage(),
+        '/recentExecutionsPage': (context) => RecentExecsPage(),
+        '/helpPage': (context) => HelpPage(),
+        '/profilePage': (context) => ProfilePage(),
+      },
     );
   }
 }

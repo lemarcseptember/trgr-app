@@ -30,7 +30,7 @@ class _HomePageState extends State<HomePage> {
               padding: EdgeInsetsGeometry.only(right: 20.0),
             ),
             icon: Icon(Icons.account_circle),
-            onPressed: () => {},
+            onPressed: () => {Navigator.pushNamed(context, '/profilePage')},
           ),
         ],
       ),

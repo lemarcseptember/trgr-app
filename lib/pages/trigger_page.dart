@@ -3,14 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:google_fonts/google_fonts.dart';
 
-class TriggerLambdas extends StatefulWidget {
-  const TriggerLambdas({super.key});
+class TriggerPage extends StatefulWidget {
+  const TriggerPage({super.key});
 
   @override
-  State<TriggerLambdas> createState() => TriggerLambdasState();
+  State<TriggerPage> createState() => TriggerLambdasState();
 }
 
-class TriggerLambdasState extends State<TriggerLambdas> {
+class TriggerLambdasState extends State<TriggerPage> {
   String? _result = '';
   String? _progress = '';
   @override
