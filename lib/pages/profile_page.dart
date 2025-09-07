@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:lottie/lottie.dart';
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
@@ -34,18 +35,35 @@ class _ProfilePageState extends State<ProfilePage> {
           ),
         ],
       ),
-      body: Padding(
-        padding: const EdgeInsets.only(right: 20.0, left: 30.0, top: 10.0),
-        child: Column(
-          children: [
-            SizedBox(height: 200.0),
-            Center(
-              child: Text(
-                "Brenda September",
-                style: TextStyle(fontSize: 30.0, fontWeight: FontWeight.w600),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.only(right: 20.0, left: 30.0, top: 10.0),
+          child: Column(
+            children: [
+              SizedBox(height: 20.0),
+              Lottie.asset(
+                './lib/assets/profile_page.json',
+                width: 200,
+                height: 200,
               ),
-            ),
-          ],
+              Center(
+                child: Text(
+                  "Denereze Stevens",
+                  style: TextStyle(fontSize: 30.0, fontWeight: FontWeight.w600),
+                ),
+              ),
+              Center(
+                child: Text(
+                  "Head of Production",
+                  style: TextStyle(
+                    color: Colors.grey[500],
+                    fontSize: 20.0,
+                    fontWeight: FontWeight.w400,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
