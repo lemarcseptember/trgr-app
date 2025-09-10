@@ -11,42 +11,62 @@ class TriggerPage extends StatefulWidget {
 }
 
 class TriggerLambdasState extends State<TriggerPage> {
-  String? _result = '';
-  String? _progress = '';
+  List<Map<String, dynamic>>? _result = [];
+
   @override
+  void initState() {
+    super.initState();
+    testTrigger();
+  }
+
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('trgr')),
+      appBar: AppBar(
+        title: Text("trgr", style: GoogleFonts.dmSerifDisplay(fontSize: 26.0)),
+        leading: IconButton(
+          tooltip: 'Back',
+          icon: Icon(Icons.arrow_back),
+          onPressed: () => {Navigator.pop(context)},
+          style: IconButton.styleFrom(
+            padding: EdgeInsetsGeometry.only(left: 20.0),
+          ),
+        ),
+        actions: [
+          IconButton(
+            style: IconButton.styleFrom(
+              shape: CircleBorder(),
+              foregroundColor: Colors.black,
+              padding: EdgeInsetsGeometry.only(right: 20.0),
+            ),
+            icon: Icon(Icons.help_outline),
+            onPressed: () => {},
+          ),
+        ],
+      ),
       body: Padding(
         padding: const EdgeInsets.only(left: 32.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(height: 10),
-            Text(
-              'Trigger Result:',
-              style: TextStyle(fontSize: 32.0, fontWeight: FontWeight.bold),
-            ),
-            Text(_progress ?? ""),
-            Container(
-              child: Text(
-                _result ?? "Awaiting Result",
-                style: GoogleFonts.roboto(fontSize: 24.0),
+            Expanded(
+              child: ListView.builder(
+                itemCount: _result?.length,
+                itemBuilder: (context, index) {
+                  final String functionName = _result?[index]['FunctionName'];
+                  if (functionName != 'listLambdas') {
+                    return Card(child: ListTile(title: Text(functionName)));
+                  }
+                },
               ),
-              color: Colors.red,
             ),
           ],
         ),
       ),
-      floatingActionButton: FloatingActionButton(onPressed: testTrigger),
     );
   }
 
   Future<void> testTrigger() async {
-    setState(() {
-      _progress = 'Lambda Triggered';
-    });
-    print('Testing Triggers');
+    print('Fetching list of lambdas');
     const url = 'https://99uwzkss38.execute-api.eu-west-1.amazonaws.com/dev';
     final uri = Uri.parse(url);
     final response = await http.get(uri);
@@ -54,11 +74,10 @@ class TriggerLambdasState extends State<TriggerPage> {
     final statusCode = response.statusCode;
     final inner = jsonDecode(outer['body']);
 
-    print(inner['message']);
+    print(inner);
     setState(() {
-      _result = inner['message'];
       if (statusCode == 200) {
-        _progress = 'Success!';
+        _result = List<Map<String, dynamic>>.from(inner);
       }
     });
   }

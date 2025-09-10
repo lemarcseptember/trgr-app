@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:google_nav_bar/google_nav_bar.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -116,6 +117,19 @@ class _HomePageState extends State<HomePage> {
           ),
         ],
       ),
+      bottomNavigationBar: Padding(
+        padding: const EdgeInsets.all(15.0),
+        child: GNav(
+          activeColor: Color(0xFFD49A89),
+          gap: 8.0,
+          tabs: [
+            GButton(icon: Icons.home, text: 'Home'),
+            GButton(icon: Icons.article, text: 'Logs'),
+            GButton(icon: Icons.directions_run, text: 'Trigger'),
+            GButton(icon: Icons.notifications, text: 'Alerts'),
+          ],
+        ),
+      ),
       body: Padding(
         padding: const EdgeInsets.only(right: 20.0, left: 30.0, top: 10.0),
         child: Column(
@@ -124,7 +138,7 @@ class _HomePageState extends State<HomePage> {
             SizedBox(height: 10.0),
             // Greeting
             Text(
-              "Hello, Denereze",
+              "Hello, Marco",
               style: TextStyle(fontSize: 35.0, fontWeight: FontWeight.w600),
             ),
             // Message Below Greeting
@@ -185,50 +199,55 @@ class _HomePageState extends State<HomePage> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       // Trigger a job
-                      Container(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadiusGeometry.circular(20.0),
-                          color: Color(0xFFD49A89),
-                        ),
-                        height: 165.0,
-                        width: 180.0,
-                        child: Padding(
-                          padding: const EdgeInsets.all(15.0),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              CircleAvatar(
-                                radius: 24.0,
-                                backgroundColor: Colors.grey.withValues(
-                                  alpha: 0.4,
-                                ),
-                                child: Icon(
-                                  Icons.directions_run,
-                                  color: Colors.grey[200],
-                                ),
-                              ),
-                              SizedBox(height: 40.0),
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    "Trigger Jobs",
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.w500,
-                                      color: Colors.white,
-                                    ),
+                      GestureDetector(
+                        onTap: () => {
+                          Navigator.pushNamed(context, '/triggerPage'),
+                        },
+                        child: Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadiusGeometry.circular(20.0),
+                            color: Color(0xFFD49A89),
+                          ),
+                          height: 165.0,
+                          width: 180.0,
+                          child: Padding(
+                            padding: const EdgeInsets.all(15.0),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                CircleAvatar(
+                                  radius: 24.0,
+                                  backgroundColor: Colors.grey.withValues(
+                                    alpha: 0.4,
                                   ),
-                                  Text(
-                                    "Execute or rerun jobs",
-                                    style: TextStyle(
-                                      fontSize: 12.0,
-                                      color: Colors.grey[700],
-                                    ),
+                                  child: Icon(
+                                    Icons.directions_run,
+                                    color: Colors.grey[200],
                                   ),
-                                ],
-                              ),
-                            ],
+                                ),
+                                SizedBox(height: 40.0),
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      "Trigger Jobs",
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.w500,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                    Text(
+                                      "Execute or rerun jobs",
+                                      style: TextStyle(
+                                        fontSize: 12.0,
+                                        color: Colors.grey[700],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),

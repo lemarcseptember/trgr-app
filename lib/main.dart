@@ -14,7 +14,6 @@ void main() {
 
 class MyApp extends StatefulWidget {
   const MyApp({super.key});
-  // Inside your StatefulWidget
 
   @override
   State<MyApp> createState() => _MyAppState();

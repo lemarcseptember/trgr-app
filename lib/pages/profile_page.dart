@@ -48,13 +48,13 @@ class _ProfilePageState extends State<ProfilePage> {
               ),
               Center(
                 child: Text(
-                  "Denereze Stevens",
+                  "Marco Marais",
                   style: TextStyle(fontSize: 30.0, fontWeight: FontWeight.w600),
                 ),
               ),
               Center(
                 child: Text(
-                  "Head of Production",
+                  "he/him",
                   style: TextStyle(
                     color: Colors.grey[500],
                     fontSize: 20.0,
