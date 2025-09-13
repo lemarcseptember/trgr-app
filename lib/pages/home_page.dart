@@ -138,7 +138,7 @@ class _HomePageState extends State<HomePage> {
             SizedBox(height: 10.0),
             // Greeting
             Text(
-              "Hello, Marco",
+              "Hello, Le Marc",
               style: TextStyle(fontSize: 35.0, fontWeight: FontWeight.w600),
             ),
             // Message Below Greeting

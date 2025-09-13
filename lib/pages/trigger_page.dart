@@ -1,7 +1,10 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:http/http.dart' as http;
 import 'package:google_fonts/google_fonts.dart';
+import 'package:trgr_app/config.dart';
+import 'package:trgr_app/data_models/trigger_response.dart';
 
 class TriggerPage extends StatefulWidget {
   const TriggerPage({super.key});
@@ -12,11 +15,12 @@ class TriggerPage extends StatefulWidget {
 
 class TriggerLambdasState extends State<TriggerPage> {
   List<Map<String, dynamic>>? _result = [];
+  final Map<String, String> _triggerStatus = {};
 
   @override
   void initState() {
     super.initState();
-    testTrigger();
+    ListLambdas();
   }
 
   Widget build(BuildContext context) {
@@ -44,18 +48,158 @@ class TriggerLambdasState extends State<TriggerPage> {
         ],
       ),
       body: Padding(
-        padding: const EdgeInsets.only(left: 32.0),
+        padding: const EdgeInsets.only(left: 3.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
               child: ListView.builder(
-                itemCount: _result?.length,
+                itemCount: _result?.length ?? 0,
                 itemBuilder: (context, index) {
-                  final String functionName = _result?[index]['FunctionName'];
-                  if (functionName != 'listLambdas') {
-                    return Card(child: ListTile(title: Text(functionName)));
+                  final String functionName =
+                      _result?[index]['FunctionName'] ?? '';
+                  final status = _triggerStatus[functionName] ?? "";
+                  Color statusColor;
+                  switch (status) {
+                    case "Running":
+                      statusColor = Colors.orange;
+                      break;
+                    case "Success":
+                      statusColor = Colors.green;
+                      break;
+                    case "Failure":
+                      statusColor = Colors.red;
+                      break;
+                    default:
+                      statusColor = Colors.grey[500]!;
                   }
+
+                  return Container(
+                    margin: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 6,
+                    ),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 12,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.grey[50], // very light neutral background
+                      borderRadius: BorderRadius.circular(14),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(
+                            0.03,
+                          ), // super subtle shadow
+                          blurRadius: 4,
+                          offset: const Offset(0, 2),
+                        ),
+                      ],
+                    ),
+                    child: Row(
+                      children: [
+                        // Status indicator strip
+                        Container(
+                          width: 6,
+                          height: 40,
+                          decoration: BoxDecoration(
+                            color: statusColor,
+                            borderRadius: BorderRadius.circular(3),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        // Function info
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                functionName,
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                status.isEmpty ? "Tap to trigger" : status,
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w500,
+                                  color: statusColor,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        // Trigger button
+                        ElevatedButton(
+                          onPressed:
+                              status ==
+                                  "Running" //if running - disable button so we can't trigger multiple runs while one is running
+                              ? null
+                              : () async {
+                                  setState(() {
+                                    _triggerStatus[functionName] = 'Running';
+                                  });
+                                  try {
+                                    final res = await TriggerLambdas(
+                                      functionName: functionName,
+                                      payload: {"days": 7},
+                                    );
+                                    setState(() {
+                                      _triggerStatus[functionName] =
+                                          res.statusCode == 200
+                                          ? 'Success'
+                                          : 'Failure';
+                                    });
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      SnackBar(
+                                        duration: const Duration(seconds: 10),
+                                        backgroundColor: Colors.green,
+                                        content: Text(
+                                          'Success: \'${res.functionName}\' returned: \n${res.message ?? "Done"}',
+                                        ),
+                                      ),
+                                    );
+                                  } catch (e) {
+                                    setState(() {
+                                      _triggerStatus[functionName] = 'Failure';
+                                    });
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      SnackBar(
+                                        duration: const Duration(seconds: 10),
+                                        backgroundColor: Colors.red,
+                                        content: Text(
+                                          'Error: Function $functionName failed: \n$e',
+                                        ),
+                                      ),
+                                    );
+                                  }
+                                },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: status == "Running"
+                                ? Colors.grey[200]
+                                : Color(0xFFD49A89),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 8,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                          ),
+                          child: const Text(
+                            "Trigger",
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: Color.fromARGB(255, 243, 239, 239),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
                 },
               ),
             ),
@@ -65,20 +209,42 @@ class TriggerLambdasState extends State<TriggerPage> {
     );
   }
 
-  Future<void> testTrigger() async {
+  Future<void> ListLambdas() async {
     print('Fetching list of lambdas');
-    const url = 'https://99uwzkss38.execute-api.eu-west-1.amazonaws.com/dev';
+    final url = List_Lambdas_API_URL;
     final uri = Uri.parse(url);
     final response = await http.get(uri);
     final outer = jsonDecode(response.body);
     final statusCode = response.statusCode;
     final inner = jsonDecode(outer['body']);
 
-    print(inner);
     setState(() {
       if (statusCode == 200) {
         _result = List<Map<String, dynamic>>.from(inner);
       }
     });
+  }
+
+  Future<TriggerResponse> TriggerLambdas({
+    required String functionName,
+    Map<String, dynamic> payload = const {},
+  }) async {
+    final url = API_URL;
+    final uri = Uri.parse(url);
+    final response = await http.post(
+      uri,
+      headers: {"Content-Type": "application/json"},
+      body: jsonEncode({"functionName": functionName, "payload": payload}),
+    );
+
+    if (response.statusCode == 200) {
+      final data = jsonDecode(response.body);
+      print(data);
+      return TriggerResponse.fromJson(data);
+    } else {
+      throw Exception(
+        "API call failed: ${response.statusCode} ${response.body}",
+      );
+    }
   }
 }
