@@ -314,13 +314,9 @@ class _HomePageState extends State<HomePage> {
                   "Recent Executions",
                   style: TextStyle(fontSize: 18.0, fontWeight: FontWeight.w600),
                 ),
-                Text(
-                  "See All",
-                  style: TextStyle(
-                    color: Colors.grey[700],
-                    fontSize: 18.0,
-                    fontWeight: FontWeight.w200,
-                  ),
+                IconButton(
+                  onPressed: () => {print('Refreshed Recent Executions List')},
+                  icon: Icon(Icons.refresh),
                 ),
               ],
             ),

@@ -146,6 +146,7 @@ class TriggerLambdasState extends State<TriggerPage> {
                                     final res = await TriggerLambdas(
                                       functionName: functionName,
                                       payload: {"days": 7},
+                                      userId: 'Lemarc September',
                                     );
                                     setState(() {
                                       _triggerStatus[functionName] =
@@ -228,13 +229,18 @@ class TriggerLambdasState extends State<TriggerPage> {
   Future<TriggerResponse> TriggerLambdas({
     required String functionName,
     Map<String, dynamic> payload = const {},
+    String? userId,
   }) async {
     final url = API_URL;
     final uri = Uri.parse(url);
     final response = await http.post(
       uri,
       headers: {"Content-Type": "application/json"},
-      body: jsonEncode({"functionName": functionName, "payload": payload}),
+      body: jsonEncode({
+        "functionName": functionName,
+        "payload": payload,
+        "userId": userId,
+      }),
     );
 
     if (response.statusCode == 200) {
