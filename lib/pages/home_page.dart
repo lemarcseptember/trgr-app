@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:google_nav_bar/google_nav_bar.dart';
@@ -10,6 +11,8 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  final user = FirebaseAuth.instance.currentUser;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -112,7 +115,7 @@ class _HomePageState extends State<HomePage> {
               foregroundColor: Colors.black,
               padding: EdgeInsetsGeometry.only(right: 20.0),
             ),
-            icon: Icon(Icons.account_circle),
+            icon: Icon(Icons.exit_to_app),
             onPressed: () => {Navigator.pushNamed(context, '/profilePage')},
           ),
         ],
