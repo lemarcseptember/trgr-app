@@ -116,7 +116,7 @@ class _HomePageState extends State<HomePage> {
               padding: EdgeInsetsGeometry.only(right: 20.0),
             ),
             icon: Icon(Icons.exit_to_app),
-            onPressed: () => {Navigator.pushNamed(context, '/profilePage')},
+            onPressed: () => {Navigator.pushNamed(context, '/logoutPage')},
           ),
         ],
       ),

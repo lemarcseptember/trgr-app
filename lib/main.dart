@@ -6,7 +6,7 @@ import 'package:trgr_app/pages/help_page.dart';
 import 'package:trgr_app/pages/login_page.dart';
 import 'package:trgr_app/pages/logs_page.dart';
 import 'package:trgr_app/pages/main_page.dart';
-import 'package:trgr_app/pages/profile_page.dart';
+import 'package:trgr_app/pages/logout_page.dart';
 // import 'package:trgr_app/pages/recent_execs_page.dart';
 import 'package:trgr_app/pages/trigger_page.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -44,7 +44,7 @@ class _MyAppState extends State<MyApp> {
         '/alertsPage': (context) => AlertsPage(),
         // '/recentExecutionsPage': (context) => RecentExecsPage(),
         '/helpPage': (context) => HelpPage(),
-        '/profilePage': (context) => ProfilePage(),
+        '/logoutPage': (context) => LogoutPage(),
       },
     );
   }

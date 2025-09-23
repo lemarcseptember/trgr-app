@@ -3,14 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:lottie/lottie.dart';
 
-class ProfilePage extends StatefulWidget {
-  const ProfilePage({super.key});
+class LogoutPage extends StatefulWidget {
+  const LogoutPage({super.key});
 
   @override
-  State<ProfilePage> createState() => _ProfilePageState();
+  State<LogoutPage> createState() => _LogoutPageState();
 }
 
-class _ProfilePageState extends State<ProfilePage> {
+class _LogoutPageState extends State<LogoutPage> {
   final user = FirebaseAuth.instance.currentUser;
   @override
   Widget build(BuildContext context) {
