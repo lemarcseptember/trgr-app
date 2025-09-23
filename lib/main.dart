@@ -3,12 +3,21 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:trgr_app/pages/home_page.dart';
 import 'package:trgr_app/pages/alerts_page.dart';
 import 'package:trgr_app/pages/help_page.dart';
+import 'package:trgr_app/pages/login_page.dart';
 import 'package:trgr_app/pages/logs_page.dart';
 import 'package:trgr_app/pages/profile_page.dart';
-import 'package:trgr_app/pages/recent_execs_page.dart';
+// import 'package:trgr_app/pages/recent_execs_page.dart';
 import 'package:trgr_app/pages/trigger_page.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'firebase_options.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized;
+  // ...
+
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
   runApp(const MyApp());
 }
 
@@ -25,13 +34,14 @@ class _MyAppState extends State<MyApp> {
     return MaterialApp(
       title: 'trgr',
       debugShowCheckedModeBanner: false,
-      home: HomePage(),
+      home: LoginPage(),
       theme: ThemeData(fontFamily: GoogleFonts.poppins().fontFamily),
       routes: {
+        '/homePage': (context) => HomePage(),
         '/logsPage': (context) => LogsPage(),
         '/triggerPage': (context) => TriggerPage(),
         '/alertsPage': (context) => AlertsPage(),
-        '/recentExecutionsPage': (context) => RecentExecsPage(),
+        // '/recentExecutionsPage': (context) => RecentExecsPage(),
         '/helpPage': (context) => HelpPage(),
         '/profilePage': (context) => ProfilePage(),
       },
