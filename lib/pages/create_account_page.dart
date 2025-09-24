@@ -4,6 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:lottie/lottie.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:provider/provider.dart';
+import 'package:trgr_app/data_models/app_user.dart';
+import 'package:trgr_app/providers/user_provider.dart';
 
 class CreateAccountPage extends StatefulWidget {
   const CreateAccountPage({super.key});
@@ -23,25 +26,40 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
 
   Future createAccount() async {
     try {
-      await FirebaseAuth.instance.createUserWithEmailAndPassword(
+      // Create the account
+      final cred = await FirebaseAuth.instance.createUserWithEmailAndPassword(
         email: _emailController.text.trim(),
         password: _passwordController.text.trim(),
       );
 
-      await _firestore.collection('users').add({
+      // use the uid of the user - to be used for creating other details
+      final uid = cred.user!.uid;
+
+      // map of strings with user credentials
+      final userData = {
         'first_name': _firstNameController.text.trim(),
         'last_name': _lastNameController.text.trim(),
         'email_address': _emailController.text.trim(),
-      });
+      };
 
-      // Navigate on success
-      Navigator.pushNamed(context, '/homePage');
-    } on FirebaseAuthException catch (e) {
-      if (e.code == 'user-not-found') {
-        setState(() {
-          _errorMessage = "No user found with this email.";
-        });
+      // upload to firestore - using uid as doc id
+      await _firestore.collection('users').doc(uid).set(userData);
+
+      // notify the user provider of the current user
+      final appUser = AppUser.fromMap(uid, userData);
+      if (mounted) {
+        context.read<UserProvider>().setUser(appUser);
+        // go to home page
+        Navigator.pushReplacementNamed(context, '/homePage');
       }
+    } on FirebaseAuthException catch (e) {
+      setState(() {
+        _errorMessage = e.message ?? "Something went wrong. Try again.";
+      });
+    } catch (e) {
+      setState(() {
+        _errorMessage = "Unexpected error: $e";
+      });
     }
   }
 

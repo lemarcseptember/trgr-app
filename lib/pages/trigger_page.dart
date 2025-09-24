@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:http/http.dart' as http;
 import 'package:google_fonts/google_fonts.dart';
 import 'package:trgr_app/config.dart';
@@ -23,6 +22,7 @@ class TriggerLambdasState extends State<TriggerPage> {
     ListLambdas();
   }
 
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
@@ -88,8 +88,8 @@ class TriggerLambdasState extends State<TriggerPage> {
                       borderRadius: BorderRadius.circular(14),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withOpacity(
-                            0.03,
+                          color: Colors.black.withAlpha(
+                            300,
                           ), // super subtle shadow
                           blurRadius: 4,
                           offset: const Offset(0, 2),

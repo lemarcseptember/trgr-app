@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 import 'package:trgr_app/pages/create_account_page.dart';
 import 'package:trgr_app/pages/home_page.dart';
 import 'package:trgr_app/pages/alerts_page.dart';
@@ -11,14 +12,16 @@ import 'package:trgr_app/pages/logout_page.dart';
 // import 'package:trgr_app/pages/recent_execs_page.dart';
 import 'package:trgr_app/pages/trigger_page.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_auth/firebase_auth.dart';
+import 'package:trgr_app/providers/user_provider.dart';
 import 'firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
-  runApp(const MyApp());
+  runApp(
+    ChangeNotifierProvider(create: (_) => UserProvider(), child: const MyApp()),
+  );
 }
 
 class MyApp extends StatefulWidget {

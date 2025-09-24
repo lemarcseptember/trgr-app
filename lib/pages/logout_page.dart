@@ -2,6 +2,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:lottie/lottie.dart';
+import 'package:provider/provider.dart';
+import 'package:trgr_app/providers/user_provider.dart';
 
 class LogoutPage extends StatefulWidget {
   const LogoutPage({super.key});
@@ -11,9 +13,9 @@ class LogoutPage extends StatefulWidget {
 }
 
 class _LogoutPageState extends State<LogoutPage> {
-  final user = FirebaseAuth.instance.currentUser;
   @override
   Widget build(BuildContext context) {
+    final user = context.watch<UserProvider>().user;
     return Scaffold(
       appBar: AppBar(
         title: Text("trgr", style: GoogleFonts.dmSerifDisplay(fontSize: 26.0)),
@@ -47,11 +49,11 @@ class _LogoutPageState extends State<LogoutPage> {
               height: 200,
             ),
             Text(
-              "Le Marc September",
+              "${user?.first_name ?? 'Guest'} ${user?.last_name ?? 'User'}",
               style: TextStyle(fontSize: 30.0, fontWeight: FontWeight.w600),
             ),
             Text(
-              user!.email.toString(),
+              "${user?.email_address ?? 'guestuser@trgr.com'}",
               style: TextStyle(
                 color: Colors.grey[500],
                 fontSize: 20.0,
