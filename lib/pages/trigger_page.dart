@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import 'package:google_fonts/google_fonts.dart';
 import 'package:trgr_app/config.dart';
 import 'package:trgr_app/data_models/trigger_response.dart';
+import 'package:trgr_app/ui_components/nav_bar.dart';
 
 class TriggerPage extends StatefulWidget {
   const TriggerPage({super.key});
@@ -26,6 +27,7 @@ class TriggerLambdasState extends State<TriggerPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        forceMaterialTransparency: true,
         title: Text("trgr", style: GoogleFonts.dmSerifDisplay(fontSize: 26.0)),
         leading: IconButton(
           tooltip: 'Back',
@@ -42,16 +44,29 @@ class TriggerLambdasState extends State<TriggerPage> {
               foregroundColor: Colors.black,
               padding: EdgeInsetsGeometry.only(right: 20.0),
             ),
-            icon: Icon(Icons.help_outline),
-            onPressed: () => {},
+            icon: Icon(Icons.refresh),
+            onPressed: () => {ListLambdas()},
           ),
         ],
       ),
+      bottomNavigationBar: NavBar(selectedIndex: 2),
       body: Padding(
         padding: const EdgeInsets.only(left: 3.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            Padding(
+              padding: const EdgeInsets.only(
+                right: 20.0,
+                left: 30.0,
+                top: 10.0,
+                bottom: 10.0,
+              ),
+              child: Text(
+                "Jobs",
+                style: TextStyle(fontSize: 35.0, fontWeight: FontWeight.w600),
+              ),
+            ),
             Expanded(
               child: ListView.builder(
                 itemCount: _result?.length ?? 0,

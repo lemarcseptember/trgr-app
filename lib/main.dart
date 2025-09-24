@@ -38,7 +38,10 @@ class _MyAppState extends State<MyApp> {
       title: 'trgr',
       debugShowCheckedModeBanner: false,
       home: MainPage(),
-      theme: ThemeData(fontFamily: GoogleFonts.poppins().fontFamily),
+      theme: ThemeData(
+        fontFamily: GoogleFonts.poppins().fontFamily,
+        scaffoldBackgroundColor: Color(0xFFF4F2F0),
+      ),
       routes: {
         '/loginPage': (context) => LoginPage(),
         '/createAccountPage': (context) => CreateAccountPage(),

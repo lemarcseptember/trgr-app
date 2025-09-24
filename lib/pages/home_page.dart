@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:google_nav_bar/google_nav_bar.dart';
+import 'package:trgr_app/ui_components/nav_bar.dart';
 import 'package:provider/provider.dart';
 import 'package:trgr_app/providers/user_provider.dart';
 import 'package:trgr_app/ui_components/help_sheet.dart';
@@ -14,6 +14,7 @@ class HomePage extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
+        forceMaterialTransparency: true,
         title: Text("trgr", style: GoogleFonts.dmSerifDisplay(fontSize: 26.0)),
         leading: IconButton(
           tooltip: 'Help',
@@ -29,19 +30,7 @@ class HomePage extends StatelessWidget {
           ),
         ],
       ),
-      bottomNavigationBar: Padding(
-        padding: const EdgeInsets.all(15.0),
-        child: GNav(
-          activeColor: Color(0xFFD49A89),
-          gap: 8.0,
-          tabs: const [
-            GButton(icon: Icons.home, text: 'Home'),
-            GButton(icon: Icons.article, text: 'Logs'),
-            GButton(icon: Icons.directions_run, text: 'Trigger'),
-            GButton(icon: Icons.notifications, text: 'Alerts'),
-          ],
-        ),
-      ),
+      bottomNavigationBar: NavBar(selectedIndex: 0),
       body: Padding(
         padding: const EdgeInsets.only(right: 20.0, left: 30.0, top: 10.0),
         child: Column(

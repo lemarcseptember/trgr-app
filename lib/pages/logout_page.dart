@@ -19,6 +19,7 @@ class _LogoutPageState extends State<LogoutPage> {
     final user = context.watch<UserProvider>().user;
     return Scaffold(
       appBar: AppBar(
+        forceMaterialTransparency: true,
         title: Text("trgr", style: GoogleFonts.dmSerifDisplay(fontSize: 26.0)),
         leading: IconButton(
           tooltip: 'Back',
