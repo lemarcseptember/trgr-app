@@ -67,10 +67,10 @@ class _LoginPageState extends State<LoginPage> {
       body: Stack(
         children: [
           Positioned.fill(
-            child: Lottie.asset(
-              'lib/assets/background_login.json',
-              fit: BoxFit.cover, // makes it stretch like a background
-              repeat: true,
+            child: Image.asset(
+              './lib/assets/login_bg.jpg',
+              fit: BoxFit.cover,
+              repeat: ImageRepeat.repeat,
             ),
           ),
           Center(
@@ -94,7 +94,7 @@ class _LoginPageState extends State<LoginPage> {
                     Padding(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 40.0,
-                        vertical: 6.0,
+                        // vertical: 6.0,
                       ),
                       child: Column(
                         children: [
@@ -194,6 +194,7 @@ class _LoginPageState extends State<LoginPage> {
                   RichText(
                     text: TextSpan(
                       text: "Not a member? ",
+                      style: TextStyle(color: Colors.black),
                       children: <TextSpan>[
                         TextSpan(
                           recognizer: TapGestureRecognizer()

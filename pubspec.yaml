@@ -63,7 +63,7 @@ flutter:
   assets:
     - ./lib/assets/profile_page.json
     - ./lib/assets/background_login.json
-    - ./lib/assets/abstract_pattern.jpg
+    - ./lib/assets/login_bg.jpg
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
   # the material Icons class.

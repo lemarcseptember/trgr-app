@@ -79,10 +79,10 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
       body: Stack(
         children: [
           Positioned.fill(
-            child: Lottie.asset(
-              'lib/assets/background_login.json',
-              fit: BoxFit.cover, // makes it stretch like a background
-              repeat: true,
+            child: Image.asset(
+              './lib/assets/login_bg.jpg',
+              fit: BoxFit.cover,
+              repeat: ImageRepeat.repeat,
             ),
           ),
           Center(

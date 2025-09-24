@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 import 'package:trgr_app/providers/user_provider.dart';
+import 'package:trgr_app/ui_components/help_sheet.dart';
 
 class LogoutPage extends StatefulWidget {
   const LogoutPage({super.key});
@@ -35,7 +36,7 @@ class _LogoutPageState extends State<LogoutPage> {
               padding: EdgeInsetsGeometry.only(right: 20.0),
             ),
             icon: Icon(Icons.help_outline),
-            onPressed: () => {},
+            onPressed: () => {HelpSheet(context)},
           ),
         ],
       ),
@@ -53,14 +54,14 @@ class _LogoutPageState extends State<LogoutPage> {
               style: TextStyle(fontSize: 30.0, fontWeight: FontWeight.w600),
             ),
             Text(
-              "${user?.email_address ?? 'guestuser@trgr.com'}",
+              user?.email_address ?? 'guestuser@trgr.com',
               style: TextStyle(
                 color: Colors.grey[500],
                 fontSize: 20.0,
                 fontWeight: FontWeight.w400,
               ),
             ),
-            SizedBox(height: 10.0),
+            SizedBox(height: 20.0),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFFD49A89),
