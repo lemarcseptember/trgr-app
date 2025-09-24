@@ -1,4 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:lottie/lottie.dart';
@@ -85,8 +86,7 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                   ),
 
-                  SizedBox(height: 5.0),
-
+                  // SizedBox(height: 5.0),
                   if (_errorMessage != null)
                     Padding(
                       padding: const EdgeInsets.symmetric(
@@ -186,8 +186,26 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                     ),
                   ),
-
-                  // forgot password | register
+                  SizedBox(height: 15.0),
+                  // not a member? | register
+                  RichText(
+                    text: TextSpan(
+                      text: "Not a member? ",
+                      children: <TextSpan>[
+                        TextSpan(
+                          recognizer: TapGestureRecognizer()
+                            ..onTap = () {
+                              Navigator.pushNamed(
+                                context,
+                                '/createAccountPage',
+                              );
+                            },
+                          text: "Create an Account",
+                          style: TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                      ],
+                    ),
+                  ),
                 ],
               ),
             ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:trgr_app/pages/create_account_page.dart';
 import 'package:trgr_app/pages/home_page.dart';
 import 'package:trgr_app/pages/alerts_page.dart';
 import 'package:trgr_app/pages/help_page.dart';
@@ -15,8 +16,7 @@ import 'firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
-  await Firebase.initializeApp();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   runApp(const MyApp());
 }
@@ -38,6 +38,7 @@ class _MyAppState extends State<MyApp> {
       theme: ThemeData(fontFamily: GoogleFonts.poppins().fontFamily),
       routes: {
         '/loginPage': (context) => LoginPage(),
+        '/createAccountPage': (context) => CreateAccountPage(),
         '/homePage': (context) => HomePage(),
         '/logsPage': (context) => LogsPage(),
         '/triggerPage': (context) => TriggerPage(),
