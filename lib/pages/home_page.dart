@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:trgr_app/pages/recent_execs_page.dart';
 import 'package:trgr_app/ui_components/nav_bar.dart';
 import 'package:provider/provider.dart';
 import 'package:trgr_app/providers/user_provider.dart';
@@ -188,11 +189,15 @@ class HomePage extends StatelessWidget {
                   style: TextStyle(fontSize: 18.0, fontWeight: FontWeight.w600),
                 ),
                 IconButton(
-                  onPressed: () => print('Refreshed Recent Executions List'),
+                  onPressed: () {
+                    RecentExecsPage().fetchRecentExecutions;
+                    print('Refreshed Recent Executions List');
+                  },
                   icon: Icon(Icons.refresh),
                 ),
               ],
             ),
+            Expanded(child: RecentExecsPage()),
           ],
         ),
       ),

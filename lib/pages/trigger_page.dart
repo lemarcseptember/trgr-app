@@ -1,9 +1,12 @@
 import 'dart:convert';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 import 'package:trgr_app/config.dart';
 import 'package:trgr_app/data_models/trigger_response.dart';
+import 'package:trgr_app/providers/user_provider.dart';
 import 'package:trgr_app/ui_components/nav_bar.dart';
 
 class TriggerPage extends StatefulWidget {
@@ -25,6 +28,10 @@ class TriggerLambdasState extends State<TriggerPage> {
 
   @override
   Widget build(BuildContext context) {
+    final user = context.watch<UserProvider>().user;
+    final firstName = user?.first_name ?? 'Guest';
+    final lastName = user?.last_name ?? 'User';
+    final uid = FirebaseAuth.instance.currentUser?.uid;
     return Scaffold(
       appBar: AppBar(
         forceMaterialTransparency: true,
@@ -161,7 +168,9 @@ class TriggerLambdasState extends State<TriggerPage> {
                                     final res = await TriggerLambdas(
                                       functionName: functionName,
                                       payload: {"days": 7},
-                                      userId: 'Lemarc September',
+                                      firstName: firstName ?? 'Guest',
+                                      lastName: lastName ?? 'User',
+                                      uid: uid,
                                     );
                                     setState(() {
                                       _triggerStatus[functionName] =
@@ -244,7 +253,9 @@ class TriggerLambdasState extends State<TriggerPage> {
   Future<TriggerResponse> TriggerLambdas({
     required String functionName,
     Map<String, dynamic> payload = const {},
-    String? userId,
+    String? firstName,
+    String? lastName,
+    String? uid,
   }) async {
     final url = API_URL;
     final uri = Uri.parse(url);
@@ -254,13 +265,14 @@ class TriggerLambdasState extends State<TriggerPage> {
       body: jsonEncode({
         "functionName": functionName,
         "payload": payload,
-        "userId": userId,
+        "firstName": firstName,
+        "lastName": lastName,
+        "uid": uid,
       }),
     );
 
     if (response.statusCode == 200) {
       final data = jsonDecode(response.body);
-      print(data);
       return TriggerResponse.fromJson(data);
     } else {
       throw Exception(

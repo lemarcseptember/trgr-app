@@ -16,6 +16,7 @@ class CreateAccountPage extends StatefulWidget {
 }
 
 class _CreateAccountPageState extends State<CreateAccountPage> {
+  bool _isLoading = false;
   final _firstNameController = TextEditingController();
   final _lastNameController = TextEditingController();
   final _emailController = TextEditingController();
@@ -91,23 +92,15 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   // trgr logo
-                  GestureDetector(
-                    onTap: () {
-                      Navigator.pushNamed(context, '/homePage');
-                    },
-                    child: Text(
-                      'trgr',
-                      style: GoogleFonts.dmSerifDisplay(fontSize: 50.0),
-                    ),
+                  Text(
+                    'trgr',
+                    style: GoogleFonts.dmSerifDisplay(fontSize: 50.0),
                   ),
 
                   // SizedBox(height: 5.0),
                   if (_errorMessage != null)
                     Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 40.0,
-                        vertical: 6.0,
-                      ),
+                      padding: const EdgeInsets.symmetric(horizontal: 40.0),
                       child: Column(
                         children: [
                           Text(
@@ -240,21 +233,36 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                       ),
                       elevation: 1,
                     ),
-                    onPressed: createAccount,
-                    child: const Text(
-                      "Create Account",
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                      ),
-                    ),
+                    onPressed: () {
+                      createAccount();
+                      setState(() {
+                        _isLoading = true;
+                      });
+                    },
+                    child: _isLoading
+                        ? SizedBox(
+                            width: 20,
+                            height: 20,
+                            child: CircularProgressIndicator(
+                              color: Colors.white,
+                              strokeWidth: 2.0,
+                            ),
+                          )
+                        : Text(
+                            "Create Account",
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                            ),
+                          ),
                   ),
                   SizedBox(height: 15.0),
                   // not a member? | register
                   RichText(
                     text: TextSpan(
                       text: "Already a member? ",
+                      style: TextStyle(color: Colors.black),
                       children: <TextSpan>[
                         TextSpan(
                           recognizer: TapGestureRecognizer()

@@ -14,6 +14,8 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
+  bool _isLoading = false;
+
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   String? _errorMessage = '';
@@ -79,14 +81,9 @@ class _LoginPageState extends State<LoginPage> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   // trgr logo
-                  GestureDetector(
-                    onTap: () {
-                      Navigator.pushNamed(context, '/homePage');
-                    },
-                    child: Text(
-                      'trgr',
-                      style: GoogleFonts.dmSerifDisplay(fontSize: 50.0),
-                    ),
+                  Text(
+                    'trgr',
+                    style: GoogleFonts.dmSerifDisplay(fontSize: 50.0),
                   ),
 
                   // SizedBox(height: 5.0),
@@ -179,16 +176,31 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                       elevation: 1,
                     ),
-                    onPressed: signIn,
-                    child: const Text(
-                      "Login",
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                      ),
-                    ),
+                    onPressed: () {
+                      setState(() {
+                        _isLoading = true;
+                      });
+                      signIn();
+                    },
+                    child: _isLoading
+                        ? SizedBox(
+                            width: 20, // small circle
+                            height: 20,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: Colors.white,
+                            ),
+                          )
+                        : Text(
+                            "Login",
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                            ),
+                          ),
                   ),
+
                   SizedBox(height: 15.0),
                   // not a member? | register
                   RichText(
