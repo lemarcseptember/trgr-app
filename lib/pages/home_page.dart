@@ -33,11 +33,10 @@ class HomePage extends StatelessWidget {
       ),
       bottomNavigationBar: NavBar(selectedIndex: 0),
       body: Padding(
-        padding: const EdgeInsets.only(right: 20.0, left: 30.0, top: 10.0),
+        padding: const EdgeInsets.only(right: 20.0, left: 20.0, top: 0.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(height: 10.0),
             SizedBox(height: 10.0),
             Text(
               "Hello, ${user?.first_name ?? 'Guest'}",
@@ -130,42 +129,47 @@ class HomePage extends StatelessWidget {
                       ),
                     ),
                     SizedBox(height: 15.0),
-                    Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(20.0),
-                        color: Color(0xFF557571),
-                      ),
-                      height: 140.0,
-                      width: 160.0,
-                      child: Padding(
-                        padding: const EdgeInsets.all(15.0),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            CircleAvatar(
-                              radius: 22.0,
-                              backgroundColor: Colors.grey.withOpacity(0.4),
-                              child: Icon(
-                                Icons.insights,
-                                color: Colors.grey[200],
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.pushReplacementNamed(context, '/chainsPage');
+                      },
+                      child: Container(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(20.0),
+                          color: Color(0xFF557571),
+                        ),
+                        height: 140.0,
+                        width: 160.0,
+                        child: Padding(
+                          padding: const EdgeInsets.all(15.0),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              CircleAvatar(
+                                radius: 22.0,
+                                backgroundColor: Colors.grey.withOpacity(0.4),
+                                child: Icon(
+                                  Icons.insights,
+                                  color: Colors.grey[200],
+                                ),
                               ),
-                            ),
-                            SizedBox(height: 30.0),
-                            Text(
-                              "Create Chains",
-                              style: TextStyle(
-                                fontWeight: FontWeight.w500,
-                                color: Colors.white,
+                              SizedBox(height: 30.0),
+                              Text(
+                                "Create Chains",
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w500,
+                                  color: Colors.white,
+                                ),
                               ),
-                            ),
-                            Text(
-                              "Create job sequences",
-                              style: TextStyle(
-                                fontSize: 11.0,
-                                color: Colors.grey[400],
+                              Text(
+                                "Create job sequences",
+                                style: TextStyle(
+                                  fontSize: 11.0,
+                                  color: Colors.grey[400],
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
                     ),

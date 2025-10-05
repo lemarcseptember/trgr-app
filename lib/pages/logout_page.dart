@@ -92,6 +92,7 @@ class _LogoutPageState extends State<LogoutPage> {
               ),
             ),
             SizedBox(height: 200.0),
+            Text('created by Le Marc © 2025'),
           ],
         ),
       ),

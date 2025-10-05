@@ -75,11 +75,12 @@ class _LogsPageState extends State<LogsPage> {
           theme: const JsonViewTheme(
             backgroundColor: Colors.white,
             keyStyle: TextStyle(
+              fontSize: 12,
               fontWeight: FontWeight.bold,
               color: Colors.black,
             ),
-            stringStyle: TextStyle(color: Colors.green),
-            intStyle: TextStyle(color: Colors.blue),
+            stringStyle: TextStyle(fontSize: 12, color: Colors.green),
+            intStyle: TextStyle(fontSize: 12, color: Colors.blue),
           ),
         );
       }
@@ -89,9 +90,13 @@ class _LogsPageState extends State<LogsPage> {
         message,
         theme: const JsonViewTheme(
           backgroundColor: Colors.white,
-          keyStyle: TextStyle(fontWeight: FontWeight.bold, color: Colors.black),
-          stringStyle: TextStyle(color: Colors.green),
-          intStyle: TextStyle(color: Colors.blue),
+          keyStyle: TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.bold,
+            color: Colors.black,
+          ),
+          stringStyle: TextStyle(fontSize: 12, color: Colors.green),
+          intStyle: TextStyle(fontSize: 12, color: Colors.blue),
         ),
       );
     } catch (e) {
@@ -234,7 +239,7 @@ class _LogsPageState extends State<LogsPage> {
                                       ),
                                       const SizedBox(height: 6),
                                       Container(
-                                        padding: const EdgeInsets.all(8),
+                                        padding: const EdgeInsets.all(1),
                                         decoration: BoxDecoration(
                                           color: Colors.white,
                                           borderRadius: BorderRadius.circular(

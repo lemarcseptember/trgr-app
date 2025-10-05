@@ -9,7 +9,7 @@ class NavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(15.0, 5.0, 15.0, 15.0),
+      padding: const EdgeInsets.fromLTRB(15.0, 0.0, 15.0, 15.0),
       child: GNav(
         selectedIndex: selectedIndex,
         activeColor: Color(0xFFD49A89),
