@@ -38,7 +38,7 @@ class HomePage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(height: 10.0),
-            // Greeting
+            SizedBox(height: 10.0),
             Text(
               "Hello, ${user?.first_name ?? 'Guest'}",
               style: TextStyle(fontSize: 35.0, fontWeight: FontWeight.w600),
@@ -47,32 +47,29 @@ class HomePage extends StatelessWidget {
               "What can we trigger today?",
               style: TextStyle(color: Colors.grey[700]),
             ),
-            SizedBox(height: 20.0),
-
-            // Action Buttons Row
+            SizedBox(height: 15.0),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // View Logs
                 Container(
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(20.0),
                     color: Color(0xFFF7D1BA),
                   ),
-                  height: 350.0,
-                  width: 180.0,
+                  height: 300.0,
+                  width: 160.0,
                   child: Padding(
                     padding: const EdgeInsets.all(15.0),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         CircleAvatar(
-                          radius: 24.0,
+                          radius: 22.0,
                           backgroundColor: Colors.grey.withOpacity(0.4),
                           child: Icon(Icons.article, color: Colors.grey[200]),
                         ),
-                        SizedBox(height: 220.0),
+                        SizedBox(height: 160.0),
                         Text(
                           "View Logs",
                           style: TextStyle(fontWeight: FontWeight.w500),
@@ -88,8 +85,6 @@ class HomePage extends StatelessWidget {
                     ),
                   ),
                 ),
-
-                // Trigger + Alerts Column
                 Column(
                   children: [
                     GestureDetector(
@@ -99,22 +94,22 @@ class HomePage extends StatelessWidget {
                           borderRadius: BorderRadius.circular(20.0),
                           color: Color(0xFFD49A89),
                         ),
-                        height: 165.0,
-                        width: 180.0,
+                        height: 145.0,
+                        width: 160.0,
                         child: Padding(
                           padding: const EdgeInsets.all(15.0),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               CircleAvatar(
-                                radius: 24.0,
+                                radius: 22.0,
                                 backgroundColor: Colors.grey.withOpacity(0.4),
                                 child: Icon(
                                   Icons.directions_run,
                                   color: Colors.grey[200],
                                 ),
                               ),
-                              SizedBox(height: 40.0),
+                              SizedBox(height: 30.0),
                               Text(
                                 "Trigger Jobs",
                                 style: TextStyle(
@@ -134,28 +129,28 @@ class HomePage extends StatelessWidget {
                         ),
                       ),
                     ),
-                    SizedBox(height: 20.0),
+                    SizedBox(height: 15.0),
                     Container(
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(20.0),
                         color: Color(0xFF557571),
                       ),
-                      height: 165.0,
-                      width: 180.0,
+                      height: 140.0,
+                      width: 160.0,
                       child: Padding(
                         padding: const EdgeInsets.all(15.0),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             CircleAvatar(
-                              radius: 24.0,
+                              radius: 22.0,
                               backgroundColor: Colors.grey.withOpacity(0.4),
                               child: Icon(
                                 Icons.insights,
                                 color: Colors.grey[200],
                               ),
                             ),
-                            SizedBox(height: 40.0),
+                            SizedBox(height: 30.0),
                             Text(
                               "Create Chains",
                               style: TextStyle(
@@ -164,9 +159,9 @@ class HomePage extends StatelessWidget {
                               ),
                             ),
                             Text(
-                              "Trigger a job sequence`",
+                              "Create job sequences",
                               style: TextStyle(
-                                fontSize: 12.0,
+                                fontSize: 11.0,
                                 color: Colors.grey[400],
                               ),
                             ),
@@ -178,26 +173,35 @@ class HomePage extends StatelessWidget {
                 ),
               ],
             ),
-
-            SizedBox(height: 30.0),
-            // Recent Executions
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  "Recent Executions",
-                  style: TextStyle(fontSize: 18.0, fontWeight: FontWeight.w600),
-                ),
-                IconButton(
-                  onPressed: () {
-                    RecentExecsPage().fetchRecentExecutions;
-                    print('Refreshed Recent Executions List');
-                  },
-                  icon: Icon(Icons.refresh),
-                ),
-              ],
+            SizedBox(height: 20.0),
+            Expanded(
+              flex: 1,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        "Recent Executions",
+                        style: TextStyle(
+                          fontSize: 18.0,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      IconButton(
+                        onPressed: () {
+                          RecentExecsPage().fetchRecentExecutions;
+                          print('Refreshed Recent Executions List');
+                        },
+                        icon: Icon(Icons.refresh),
+                      ),
+                    ],
+                  ),
+                  Expanded(child: RecentExecsPage()),
+                ],
+              ),
             ),
-            Expanded(child: RecentExecsPage()),
           ],
         ),
       ),

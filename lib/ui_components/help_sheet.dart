@@ -101,13 +101,16 @@ void HelpSheet(BuildContext context, page) {
                   color: Colors.black,
                 ),
                 children: [
-                  TextSpan(text: "Welcome to "),
                   TextSpan(
                     text: "trgr ⚡",
                     style: GoogleFonts.dmSerifDisplay(
                       fontSize: 24.0,
                       fontWeight: FontWeight.normal,
                     ),
+                  ),
+                  TextSpan(
+                    text: " help",
+                    style: TextStyle(fontWeight: FontWeight.w700),
                   ),
                 ],
               ),
