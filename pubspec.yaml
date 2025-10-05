@@ -44,9 +44,12 @@ dependencies:
   cloud_firestore: ^6.0.2
   provider: ^6.1.5+1
   intl: ^0.20.2
+  flutter_json_view: ^1.1.5
 
 dev_dependencies:
   flutter_test:
+    sdk: flutter
+  integration_test:
     sdk: flutter
 
   # The "flutter_lints" package below contains a set of recommended lints to

@@ -19,28 +19,28 @@ class NavBar extends StatelessWidget {
             icon: Icons.home,
             text: 'Home',
             onPressed: () {
-              Navigator.pushNamed(context, '/homePage');
-            },
-          ),
-          GButton(
-            icon: Icons.article,
-            text: 'Logs',
-            onPressed: () {
-              Navigator.pushNamed(context, '/logsPage');
+              Navigator.pushReplacementNamed(context, '/homePage');
             },
           ),
           GButton(
             icon: Icons.directions_run,
             text: 'Trigger',
             onPressed: () {
-              Navigator.pushNamed(context, '/triggerPage');
+              Navigator.pushReplacementNamed(context, '/triggerPage');
             },
           ),
           GButton(
-            icon: Icons.notifications,
-            text: 'Alerts',
+            icon: Icons.article,
+            text: 'Logs',
             onPressed: () {
-              Navigator.pushNamed(context, '/alertsPage');
+              Navigator.pushReplacementNamed(context, '/logsPage');
+            },
+          ),
+          GButton(
+            icon: Icons.insights,
+            text: 'Chains',
+            onPressed: () {
+              Navigator.pushReplacementNamed(context, '/chainsPage');
             },
           ),
         ],

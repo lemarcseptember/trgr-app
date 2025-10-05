@@ -4,6 +4,7 @@ class RecentExecution {
   String jobTimeStamp;
   String? userFirstName;
   String? userLastName;
+  Map<String, dynamic>? message;
 
   RecentExecution({
     required this.jobName,
@@ -11,6 +12,7 @@ class RecentExecution {
     required this.jobTimeStamp,
     this.userFirstName,
     this.userLastName,
+    this.message,
   });
 
   factory RecentExecution.fromJson(Map<String, dynamic> json) {
@@ -20,6 +22,7 @@ class RecentExecution {
       jobTimeStamp: json['timestamp'] ?? 'Unknown TimeStamp',
       userFirstName: json['userFirstName'],
       userLastName: json['userLastName'],
+      message: json['message'],
     );
   }
 }

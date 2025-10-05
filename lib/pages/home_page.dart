@@ -21,7 +21,7 @@ class HomePage extends StatelessWidget {
           tooltip: 'Help',
           icon: Icon(Icons.help_outline),
           onPressed: () {
-            HelpSheet(context);
+            HelpSheet(context, "home");
           },
         ),
         actions: [
@@ -151,20 +151,20 @@ class HomePage extends StatelessWidget {
                               radius: 24.0,
                               backgroundColor: Colors.grey.withOpacity(0.4),
                               child: Icon(
-                                Icons.notifications,
+                                Icons.insights,
                                 color: Colors.grey[200],
                               ),
                             ),
                             SizedBox(height: 40.0),
                             Text(
-                              "View Alerts",
+                              "Create Chains",
                               style: TextStyle(
                                 fontWeight: FontWeight.w500,
                                 color: Colors.white,
                               ),
                             ),
                             Text(
-                              "See alerts from jobs",
+                              "Trigger a job sequence`",
                               style: TextStyle(
                                 fontSize: 12.0,
                                 color: Colors.grey[400],

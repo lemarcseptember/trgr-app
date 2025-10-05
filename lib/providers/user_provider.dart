@@ -5,7 +5,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 class UserProvider extends ChangeNotifier {
   AppUser? _user;
-  bool _loaded = false; // ✅ track whether user is already loaded
+  bool _loaded = false;
 
   AppUser? get user => _user;
 
@@ -16,11 +16,12 @@ class UserProvider extends ChangeNotifier {
 
   void clearUser() {
     _user = null;
+    _loaded = false;
     notifyListeners();
   }
 
   Future<void> loadUser() async {
-    if (_loaded) return; // prevent multiple loads
+    if (_loaded) return;
     _loaded = true;
 
     final firebaseUser = FirebaseAuth.instance.currentUser;

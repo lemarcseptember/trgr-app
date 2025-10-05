@@ -56,7 +56,7 @@ class _RecentExecsPageState extends State<RecentExecsPage> {
     try {
       DateTime dt = DateTime.parse(
         timestamp,
-      ).toUtc().add(const Duration(hours: 2));
+      ).toUtc().add(const Duration(hours: 4));
       return DateFormat('HH:mm a | dd-MM-yyyy').format(dt);
     } catch (e) {
       return "Invalid date";

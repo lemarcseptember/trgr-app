@@ -16,7 +16,7 @@ class LogoutPage extends StatefulWidget {
 class _LogoutPageState extends State<LogoutPage> {
   @override
   Widget build(BuildContext context) {
-    final user = context.watch<UserProvider>().user;
+    var user = context.watch<UserProvider>().user;
     return Scaffold(
       appBar: AppBar(
         forceMaterialTransparency: true,
@@ -24,7 +24,9 @@ class _LogoutPageState extends State<LogoutPage> {
         leading: IconButton(
           tooltip: 'Back',
           icon: Icon(Icons.arrow_back),
-          onPressed: () => {Navigator.pop(context)},
+          onPressed: () => {
+            Navigator.pushReplacementNamed(context, '/homePage'),
+          },
           style: IconButton.styleFrom(
             padding: EdgeInsetsGeometry.only(left: 20.0),
           ),
@@ -37,7 +39,7 @@ class _LogoutPageState extends State<LogoutPage> {
               padding: EdgeInsetsGeometry.only(right: 20.0),
             ),
             icon: Icon(Icons.help_outline),
-            onPressed: () => {HelpSheet(context)},
+            onPressed: () => {HelpSheet(context, "home")},
           ),
         ],
       ),
@@ -77,6 +79,7 @@ class _LogoutPageState extends State<LogoutPage> {
               ),
               onPressed: () {
                 FirebaseAuth.instance.signOut;
+                context.read<UserProvider>().clearUser();
                 Navigator.pushNamed(context, '/loginPage');
               },
               child: const Text(
