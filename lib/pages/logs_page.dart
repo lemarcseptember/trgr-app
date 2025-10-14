@@ -152,7 +152,22 @@ class _LogsPageState extends State<LogsPage> {
             // Logs List
             Expanded(
               child: _loading
-                  ? const Center(child: CircularProgressIndicator())
+                  ? const Center(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: const [
+                          CircularProgressIndicator(color: Color(0xFFD49A89)),
+                          SizedBox(height: 12),
+                          Text(
+                            "Fetching logs...",
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ],
+                      ),
+                    )
                   : _executions.isEmpty
                   ? const Center(
                       child: Text(

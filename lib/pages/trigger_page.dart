@@ -23,6 +23,7 @@ class TriggerLambdasState extends State<TriggerPage> {
   List<Map<String, dynamic>>? _filteredResult = [];
   final Map<String, String> _triggerStatus = {};
   final TextEditingController _searchController = TextEditingController();
+  bool _isLoading = true; // Tracks fetching jobs
 
   @override
   void initState() {
@@ -39,7 +40,7 @@ class TriggerLambdasState extends State<TriggerPage> {
 
   void _filterJobs() {
     final query = _searchController.text.toLowerCase();
-    if (!mounted) return; // safeguard
+    if (!mounted) return;
 
     setState(() {
       if (query.isEmpty) {
@@ -72,14 +73,12 @@ class TriggerLambdasState extends State<TriggerPage> {
         leading: IconButton(
           tooltip: 'Back',
           icon: const Icon(Icons.arrow_back),
-          onPressed: () => {
-            Navigator.pushReplacementNamed(context, '/homePage'),
-          },
+          onPressed: () => Navigator.pushReplacementNamed(context, '/homePage'),
         ),
         actions: [
           IconButton(
             icon: const Icon(Icons.help_outline_rounded),
-            onPressed: () => {HelpSheet(context, 'trgr')},
+            onPressed: () => HelpSheet(context, 'trgr'),
           ),
         ],
       ),
@@ -126,168 +125,195 @@ class TriggerLambdasState extends State<TriggerPage> {
             ),
             const SizedBox(height: 10),
 
-            // Job list
+            // Job list / Loading indicator
             Expanded(
-              child: ListView.builder(
-                itemCount: _filteredResult?.length ?? 0,
-                itemBuilder: (context, index) {
-                  final String functionName =
-                      _filteredResult?[index]['FunctionName'] ?? '';
-                  final status = _triggerStatus[functionName] ?? "";
-                  Color statusColor;
-                  switch (status) {
-                    case "Running":
-                      statusColor = const Color(0xFFD49A89);
-                      break;
-                    case "Success":
-                      statusColor = Colors.green;
-                      break;
-                    case "Failure":
-                      statusColor = Colors.red;
-                      break;
-                    default:
-                      statusColor = Colors.grey[500]!;
-                  }
-
-                  return Container(
-                    margin: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 6,
-                    ),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 12,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.grey[50],
-                      borderRadius: BorderRadius.circular(14),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withAlpha(30),
-                          blurRadius: 2,
-                          offset: const Offset(0, 1),
-                        ),
-                      ],
-                    ),
-                    child: Row(
-                      children: [
-                        Container(
-                          width: 6,
-                          height: 40,
-                          decoration: BoxDecoration(
-                            color: statusColor,
-                            borderRadius: BorderRadius.circular(3),
+              child: _isLoading
+                  ? Center(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: const [
+                          CircularProgressIndicator(color: Color(0xFFD49A89)),
+                          SizedBox(height: 12),
+                          Text(
+                            "Fetching jobs...",
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                        ],
+                      ),
+                    )
+                  : _filteredResult == null || _filteredResult!.isEmpty
+                  ? const Center(child: Text("No jobs found"))
+                  : ListView.builder(
+                      itemCount: _filteredResult?.length ?? 0,
+                      itemBuilder: (context, index) {
+                        final functionName =
+                            _filteredResult?[index]['FunctionName'] ?? '';
+                        final status = _triggerStatus[functionName] ?? "";
+                        Color statusColor;
+                        switch (status) {
+                          case "Running":
+                            statusColor = const Color(0xFFD49A89);
+                            break;
+                          case "Success":
+                            statusColor = Colors.green;
+                            break;
+                          case "Failure":
+                            statusColor = Colors.red;
+                            break;
+                          default:
+                            statusColor = Colors.grey[500]!;
+                        }
+
+                        return Container(
+                          margin: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 6,
+                          ),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 12,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Colors.grey[50],
+                            borderRadius: BorderRadius.circular(14),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withAlpha(30),
+                                blurRadius: 2,
+                                offset: const Offset(0, 1),
+                              ),
+                            ],
+                          ),
+                          child: Row(
                             children: [
-                              Text(
-                                functionName,
-                                style: const TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w600,
+                              Container(
+                                width: 6,
+                                height: 40,
+                                decoration: BoxDecoration(
+                                  color: statusColor,
+                                  borderRadius: BorderRadius.circular(3),
                                 ),
                               ),
-                              const SizedBox(height: 4),
-                              Text(
-                                status.isEmpty ? "Tap to trigger" : status,
-                                style: TextStyle(
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w500,
-                                  color: statusColor,
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      functionName,
+                                      style: const TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Text(
+                                      status.isEmpty
+                                          ? "Tap to trigger"
+                                          : status,
+                                      style: TextStyle(
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w500,
+                                        color: statusColor,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              ElevatedButton(
+                                onPressed: status == "Running"
+                                    ? null
+                                    : () async {
+                                        if (!mounted) return;
+                                        setState(() {
+                                          _triggerStatus[functionName] =
+                                              'Running';
+                                        });
+                                        try {
+                                          final res = await TriggerLambdas(
+                                            functionName: functionName,
+                                            payload: {"days": 7},
+                                            firstName: firstName,
+                                            lastName: lastName,
+                                            uid: uid,
+                                          );
+
+                                          if (!mounted) return;
+
+                                          setState(() {
+                                            _triggerStatus[functionName] =
+                                                res.statusCode == 200
+                                                ? 'Success'
+                                                : 'Failure';
+                                          });
+
+                                          if (mounted) {
+                                            ScaffoldMessenger.of(
+                                              context,
+                                            ).showSnackBar(
+                                              SnackBar(
+                                                duration: const Duration(
+                                                  seconds: 10,
+                                                ),
+                                                backgroundColor: Colors.green,
+                                                content: Text(
+                                                  'Success: \'${res.functionName}\' returned: \n${res.message ?? "Done"}',
+                                                ),
+                                              ),
+                                            );
+                                          }
+                                        } catch (e) {
+                                          if (!mounted) return;
+                                          setState(() {
+                                            _triggerStatus[functionName] =
+                                                'Failure';
+                                          });
+
+                                          if (mounted) {
+                                            ScaffoldMessenger.of(
+                                              context,
+                                            ).showSnackBar(
+                                              SnackBar(
+                                                duration: const Duration(
+                                                  seconds: 10,
+                                                ),
+                                                backgroundColor: Colors.red,
+                                                content: Text(
+                                                  'Error: Function $functionName failed: \n$e',
+                                                ),
+                                              ),
+                                            );
+                                          }
+                                        }
+                                      },
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: status == "Running"
+                                      ? Colors.grey[200]
+                                      : const Color(0xFFD49A89),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 16,
+                                    vertical: 8,
+                                  ),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                ),
+                                child: const Text(
+                                  "Trigger",
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    color: Color.fromARGB(255, 243, 239, 239),
+                                  ),
                                 ),
                               ),
                             ],
                           ),
-                        ),
-                        ElevatedButton(
-                          onPressed: status == "Running"
-                              ? null
-                              : () async {
-                                  if (!mounted) return;
-                                  setState(() {
-                                    _triggerStatus[functionName] = 'Running';
-                                  });
-                                  try {
-                                    final res = await TriggerLambdas(
-                                      functionName: functionName,
-                                      payload: {"days": 7},
-                                      firstName: firstName,
-                                      lastName: lastName,
-                                      uid: uid,
-                                    );
-
-                                    if (!mounted) return;
-
-                                    setState(() {
-                                      _triggerStatus[functionName] =
-                                          res.statusCode == 200
-                                          ? 'Success'
-                                          : 'Failure';
-                                    });
-
-                                    if (mounted) {
-                                      ScaffoldMessenger.of(
-                                        context,
-                                      ).showSnackBar(
-                                        SnackBar(
-                                          duration: const Duration(seconds: 10),
-                                          backgroundColor: Colors.green,
-                                          content: Text(
-                                            'Success: \'${res.functionName}\' returned: \n${res.message ?? "Done"}',
-                                          ),
-                                        ),
-                                      );
-                                    }
-                                  } catch (e) {
-                                    if (!mounted) return;
-                                    setState(() {
-                                      _triggerStatus[functionName] = 'Failure';
-                                    });
-
-                                    if (mounted) {
-                                      ScaffoldMessenger.of(
-                                        context,
-                                      ).showSnackBar(
-                                        SnackBar(
-                                          duration: const Duration(seconds: 10),
-                                          backgroundColor: Colors.red,
-                                          content: Text(
-                                            'Error: Function $functionName failed: \n$e',
-                                          ),
-                                        ),
-                                      );
-                                    }
-                                  }
-                                },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: status == "Running"
-                                ? Colors.grey[200]
-                                : const Color(0xFFD49A89),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 16,
-                              vertical: 8,
-                            ),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                          ),
-                          child: const Text(
-                            "Trigger",
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              color: Color.fromARGB(255, 243, 239, 239),
-                            ),
-                          ),
-                        ),
-                      ],
+                        );
+                      },
                     ),
-                  );
-                },
-              ),
             ),
           ],
         ),
@@ -296,22 +322,40 @@ class TriggerLambdasState extends State<TriggerPage> {
   }
 
   Future<void> ListLambdas() async {
-    print('Fetching list of lambdas');
-    final url = List_Lambdas_API_URL;
-    final uri = Uri.parse(url);
-    final response = await http.get(uri);
+    setState(() {
+      _isLoading = true; // show loading
+    });
 
-    if (!mounted) return; // safeguard
+    try {
+      print('Fetching list of lambdas');
+      final url = List_Lambdas_API_URL;
+      final uri = Uri.parse(url);
+      final response = await http.get(uri);
 
-    final outer = jsonDecode(response.body);
-    final statusCode = response.statusCode;
-    final inner = jsonDecode(outer['body']);
+      if (!mounted) return;
 
-    if (statusCode == 200) {
+      final outer = jsonDecode(response.body);
+      final statusCode = response.statusCode;
+      final inner = jsonDecode(outer['body']);
+
+      if (statusCode == 200) {
+        setState(() {
+          _result = List<Map<String, dynamic>>.from(inner);
+          _filteredResult = _result; // initialize filtered list
+          _isLoading = false; // hide loading
+        });
+      } else {
+        setState(() {
+          _isLoading = false;
+        });
+        throw Exception("Failed to fetch lambdas: ${response.body}");
+      }
+    } catch (e) {
+      if (!mounted) return;
       setState(() {
-        _result = List<Map<String, dynamic>>.from(inner);
-        _filteredResult = _result; // initialize filtered list
+        _isLoading = false;
       });
+      print("Error fetching lambdas: $e");
     }
   }
 

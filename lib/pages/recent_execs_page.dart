@@ -66,7 +66,9 @@ class _RecentExecsPageState extends State<RecentExecsPage> {
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return const Center(child: CircularProgressIndicator());
+      return const Center(
+        child: CircularProgressIndicator(color: Color(0xFFD49A89)),
+      );
     }
 
     if (_executions.isEmpty) {
