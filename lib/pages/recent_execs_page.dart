@@ -26,7 +26,7 @@ class _RecentExecsPageState extends State<RecentExecsPage> {
 
   Future<void> fetchRecentExecutions() async {
     try {
-      final uri = Uri.parse(DB_URL['dev']);
+      final uri = Uri.parse(DB_URL['qa']);
       final response = await http.get(uri);
 
       if (response.statusCode == 200) {
