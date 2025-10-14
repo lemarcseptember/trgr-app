@@ -328,7 +328,7 @@ class TriggerLambdasState extends State<TriggerPage> {
 
     try {
       print('Fetching list of lambdas');
-      final url = List_Lambdas_Url['dev'];
+      final url = List_Lambdas_Url['qa'];
       final uri = Uri.parse(url);
       final response = await http.get(uri);
 
@@ -366,7 +366,7 @@ class TriggerLambdasState extends State<TriggerPage> {
     String? lastName,
     String? uid,
   }) async {
-    final url = API_URL['dev'];
+    final url = API_URL['qa'];
     final uri = Uri.parse(url);
     final response = await http.post(
       uri,
