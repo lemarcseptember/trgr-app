@@ -23,7 +23,7 @@ class NavBar extends StatelessWidget {
             },
           ),
           GButton(
-            icon: Icons.directions_run,
+            icon: Icons.rocket_launch_rounded,
             text: 'Trigger',
             onPressed: () {
               Navigator.pushReplacementNamed(context, '/triggerPage');

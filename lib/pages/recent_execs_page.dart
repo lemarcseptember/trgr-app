@@ -6,9 +6,9 @@ import 'package:trgr_app/config.dart';
 import 'package:trgr_app/data_models/recent_execution.dart';
 
 class RecentExecsPage extends StatefulWidget {
-  const RecentExecsPage({super.key});
+  const RecentExecsPage({super.key, this.controller});
 
-  get fetchRecentExecutions => null;
+  final ScrollController? controller;
 
   @override
   State<RecentExecsPage> createState() => _RecentExecsPageState();
@@ -26,7 +26,7 @@ class _RecentExecsPageState extends State<RecentExecsPage> {
 
   Future<void> fetchRecentExecutions() async {
     try {
-      final uri = Uri.parse(DB_URL['dev']);
+      final uri = Uri.parse(DB_URL['dev'].toString());
       final response = await http.get(uri);
 
       if (response.statusCode == 200) {
@@ -71,109 +71,119 @@ class _RecentExecsPageState extends State<RecentExecsPage> {
       );
     }
 
-    if (_executions.isEmpty) {
-      return const Center(
-        child: Text(
-          "No recent executions",
-          style: TextStyle(fontSize: 14, color: Colors.black54),
-        ),
-      );
-    }
-
-    return ListView.builder(
-      itemCount: _executions.length,
-      padding: const EdgeInsets.symmetric(vertical: 6),
-      itemBuilder: (context, index) {
-        final exec = _executions[index];
-
-        // Status color
-        Color statusColor;
-        switch (exec.jobStatus) {
-          case "Success":
-            statusColor = Colors.green;
-            break;
-          case "Failure":
-            statusColor = Colors.red;
-            break;
-          default:
-            statusColor = Colors.grey;
-        }
-
-        return Container(
-          margin: const EdgeInsets.symmetric(vertical: 5, horizontal: 0),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(12),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.03),
-                blurRadius: 2,
-                offset: const Offset(0, 1),
-              ),
-            ],
-          ),
-          child: Row(
-            children: [
-              // Vertical color strip
-              Container(
-                width: 5,
-                height: 60,
-                decoration: BoxDecoration(
-                  color: statusColor,
-                  borderRadius: const BorderRadius.only(
-                    topLeft: Radius.circular(12),
-                    bottomLeft: Radius.circular(12),
+    return RefreshIndicator(
+      color: Colors.white,
+      backgroundColor: Color(0xFF557571),
+      onRefresh: fetchRecentExecutions,
+      child: _executions.isEmpty
+          ? ListView(
+              children: const [
+                SizedBox(height: 200),
+                Center(
+                  child: Text(
+                    "No recent executions",
+                    style: TextStyle(fontSize: 14, color: Colors.black54),
                   ),
                 ),
-              ),
-              const SizedBox(width: 10),
-              // Job info
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        exec.jobName ?? "Unknown Job",
-                        style: const TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.bold,
-                        ),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      const SizedBox(height: 4),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            "${exec.userFirstName ?? "Guest"} ${exec.userLastName ?? "User"}",
-                            style: const TextStyle(
-                              fontSize: 11,
-                              color: Colors.black54,
-                            ),
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                          Text(
-                            " ${formatTimestamp(exec.jobTimeStamp)}",
-                            style: const TextStyle(
-                              fontSize: 11,
-                              color: Colors.black54,
-                              fontWeight: FontWeight.bold,
-                            ),
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ],
+              ],
+            )
+          : ListView.builder(
+              controller: widget.controller,
+              itemCount: _executions.length,
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              itemBuilder: (context, index) {
+                final exec = _executions[index];
+
+                Color statusColor;
+                switch (exec.jobStatus) {
+                  case "Success":
+                    statusColor = Colors.green;
+                    break;
+                  case "Failure":
+                    statusColor = Colors.red;
+                    break;
+                  default:
+                    statusColor = Colors.grey;
+                }
+
+                return Container(
+                  margin: const EdgeInsets.symmetric(
+                    vertical: 5,
+                    horizontal: 0,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(12),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.03),
+                        blurRadius: 2,
+                        offset: const Offset(0, 1),
                       ),
                     ],
                   ),
-                ),
-              ),
-              const SizedBox(width: 8),
-            ],
-          ),
-        );
-      },
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 5,
+                        height: 60,
+                        decoration: BoxDecoration(
+                          color: statusColor,
+                          borderRadius: const BorderRadius.only(
+                            topLeft: Radius.circular(12),
+                            bottomLeft: Radius.circular(12),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 8),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                exec.jobName ?? "Unknown Job",
+                                style: const TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              const SizedBox(height: 4),
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    "${exec.userFirstName ?? "Guest"} ${exec.userLastName ?? "User"}",
+                                    style: const TextStyle(
+                                      fontSize: 11,
+                                      color: Colors.black54,
+                                    ),
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                  Text(
+                                    " ${formatTimestamp(exec.jobTimeStamp)}",
+                                    style: const TextStyle(
+                                      fontSize: 11,
+                                      color: Colors.black54,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                    ],
+                  ),
+                );
+              },
+            ),
     );
   }
 }
