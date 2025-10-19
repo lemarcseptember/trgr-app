@@ -29,7 +29,7 @@ class _LogsPageState extends State<LogsPage> {
 
   Future<void> fetchExecutions() async {
     try {
-      final uri = Uri.parse(DB_URL['dev'].toString());
+      final uri = Uri.parse(DB_URL['qa'].toString());
       final response = await http.get(uri);
 
       if (response.statusCode == 200) {
