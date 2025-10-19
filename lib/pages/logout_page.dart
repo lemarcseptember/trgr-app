@@ -31,17 +31,6 @@ class _LogoutPageState extends State<LogoutPage> {
             padding: EdgeInsetsGeometry.only(left: 20.0),
           ),
         ),
-        actions: [
-          IconButton(
-            style: IconButton.styleFrom(
-              shape: CircleBorder(),
-              foregroundColor: Colors.black,
-              padding: EdgeInsetsGeometry.only(right: 20.0),
-            ),
-            icon: Icon(Icons.help_outline),
-            onPressed: () => {HelpSheet(context, "home")},
-          ),
-        ],
       ),
       body: Center(
         child: Column(

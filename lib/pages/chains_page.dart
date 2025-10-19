@@ -47,7 +47,9 @@ class _ChainsPageState extends State<ChainsPage> {
 
   Future<void> fetchLambdas() async {
     try {
-      final response = await http.get(Uri.parse(List_Lambdas_Url['qa']));
+      final response = await http.get(
+        Uri.parse(List_Lambdas_Url['qa'].toString()),
+      );
       final outer = jsonDecode(response.body);
       final inner = jsonDecode(outer['body']);
       if (!mounted) return;
@@ -148,7 +150,7 @@ class _ChainsPageState extends State<ChainsPage> {
     String? uid,
   }) async {
     final response = await http.post(
-      Uri.parse(API_URL['qa']),
+      Uri.parse(API_URL['qa'].toString()),
       headers: {"Content-Type": "application/json"},
       body: jsonEncode({
         "functionName": functionName,

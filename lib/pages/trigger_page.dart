@@ -97,7 +97,7 @@ class TriggerLambdasState extends State<TriggerPage> {
                 bottom: 6.0,
               ),
               child: Text(
-                "Jobs",
+                "Trigger a Job",
                 style: TextStyle(fontSize: 35.0, fontWeight: FontWeight.w600),
               ),
             ),
@@ -328,7 +328,7 @@ class TriggerLambdasState extends State<TriggerPage> {
 
     try {
       print('Fetching list of lambdas');
-      final url = List_Lambdas_Url['qa'];
+      final url = List_Lambdas_Url['qa'].toString();
       final uri = Uri.parse(url);
       final response = await http.get(uri);
 
@@ -366,8 +366,9 @@ class TriggerLambdasState extends State<TriggerPage> {
     String? lastName,
     String? uid,
   }) async {
-    final url = API_URL['qa'];
+    final url = API_URL['qa'].toString();
     final uri = Uri.parse(url);
+    print(uri);
     final response = await http.post(
       uri,
       headers: {"Content-Type": "application/json"},
@@ -379,7 +380,7 @@ class TriggerLambdasState extends State<TriggerPage> {
         "uid": uid,
       }),
     );
-
+    print(response.body);
     if (response.statusCode == 200) {
       final data = jsonDecode(response.body);
       return TriggerResponse.fromJson(data);
