@@ -24,6 +24,56 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
   String? _errorMessage = '';
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
+  @override
+  void initState() {
+    super.initState();
+    _firstNameController.addListener(() {
+      _formatName(_firstNameController);
+    });
+    _lastNameController.addListener(() {
+      _formatName(_lastNameController);
+    });
+  }
+
+  void _formatName(TextEditingController controller) {
+    final text = controller.text;
+    if (text.isEmpty) return;
+    final formatted = _capitalizeWords(text);
+    if (text != formatted) {
+      int baseOffset = controller.selection.baseOffset;
+      int extentOffset = controller.selection.extentOffset;
+      baseOffset = baseOffset.clamp(0, formatted.length);
+      extentOffset = extentOffset.clamp(0, formatted.length);
+      controller.value = TextEditingValue(
+        text: formatted,
+        selection: TextSelection(
+          baseOffset: baseOffset,
+          extentOffset: extentOffset,
+        ),
+      );
+    }
+  }
+
+  String _capitalizeWords(String input) {
+    final buffer = StringBuffer();
+    bool capitalizeNext = true;
+
+    for (int i = 0; i < input.length; i++) {
+      final char = input[i];
+      if (char == ' ') {
+        buffer.write(char);
+        capitalizeNext = true;
+      } else if (capitalizeNext) {
+        buffer.write(char.toUpperCase());
+        capitalizeNext = false;
+      } else {
+        buffer.write(char.toLowerCase());
+      }
+    }
+
+    return buffer.toString();
+  }
+
   Future createAccount() async {
     try {
       final cred = await FirebaseAuth.instance.createUserWithEmailAndPassword(
@@ -104,6 +154,7 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                       ),
                     TextField(
                       controller: _firstNameController,
+                      textCapitalization: TextCapitalization.words,
                       decoration: InputDecoration(
                         enabledBorder: OutlineInputBorder(
                           borderSide: const BorderSide(color: Colors.white),
@@ -124,6 +175,7 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                     const SizedBox(height: 12),
                     TextField(
                       controller: _lastNameController,
+                      textCapitalization: TextCapitalization.words,
                       decoration: InputDecoration(
                         enabledBorder: OutlineInputBorder(
                           borderSide: const BorderSide(color: Colors.white),
