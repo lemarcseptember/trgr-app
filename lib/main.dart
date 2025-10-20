@@ -4,7 +4,6 @@ import 'package:provider/provider.dart';
 import 'package:trgr_app/pages/create_account_page.dart';
 import 'package:trgr_app/pages/home_page.dart';
 import 'package:trgr_app/pages/chains_page.dart';
-import 'package:trgr_app/pages/help_page.dart';
 import 'package:trgr_app/pages/login_page.dart';
 import 'package:trgr_app/pages/logs_page.dart';
 import 'package:trgr_app/pages/main_page.dart';
@@ -48,7 +47,6 @@ class _MyAppState extends State<MyApp> {
         '/logsPage': (context) => LogsPage(),
         '/triggerPage': (context) => TriggerPage(),
         '/chainsPage': (context) => ChainsPage(),
-        '/helpPage': (context) => HelpPage(),
         '/logoutPage': (context) => LogoutPage(),
       },
     );

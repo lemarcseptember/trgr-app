@@ -6,7 +6,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:trgr_app/config.dart';
 import 'package:trgr_app/data_models/trigger_response.dart';
-import 'package:trgr_app/pages/help_page.dart';
 import 'package:trgr_app/providers/user_provider.dart';
 import 'package:trgr_app/ui_components/help_sheet.dart';
 import 'package:trgr_app/ui_components/nav_bar.dart';
