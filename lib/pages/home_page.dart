@@ -44,33 +44,36 @@ class _HomePageState extends State<HomePage> {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(20.0),
-            color: const Color(0xFFF7D1BA),
-          ),
-          height: 300.0,
-          width: 160.0,
-          child: Padding(
-            padding: const EdgeInsets.all(15.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                CircleAvatar(
-                  radius: 22.0,
-                  backgroundColor: Colors.grey.withOpacity(0.4),
-                  child: Icon(Icons.article, color: Colors.grey[200]),
-                ),
-                const SizedBox(height: 160.0),
-                const Text(
-                  "View Logs",
-                  style: TextStyle(fontWeight: FontWeight.w500),
-                ),
-                Text(
-                  "See logs from past jobs",
-                  style: TextStyle(fontSize: 12.0, color: Colors.grey[700]),
-                ),
-              ],
+        GestureDetector(
+          onTap: () => {Navigator.pushNamed(context, '/logsPage')},
+          child: Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(20.0),
+              color: const Color(0xFFF7D1BA),
+            ),
+            height: 300.0,
+            width: 160.0,
+            child: Padding(
+              padding: const EdgeInsets.all(15.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CircleAvatar(
+                    radius: 22.0,
+                    backgroundColor: Colors.grey.withOpacity(0.4),
+                    child: Icon(Icons.article, color: Colors.grey[200]),
+                  ),
+                  const SizedBox(height: 160.0),
+                  const Text(
+                    "View Logs",
+                    style: TextStyle(fontWeight: FontWeight.w500),
+                  ),
+                  Text(
+                    "See logs from past jobs",
+                    style: TextStyle(fontSize: 12.0, color: Colors.grey[700]),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -174,7 +177,7 @@ class _HomePageState extends State<HomePage> {
           Icons.article,
           "Logs",
           const Color(0xFFF7D1BA),
-          () => Navigator.pushNamed(context, '/logsPage '),
+          () => Navigator.pushNamed(context, '/logsPage'),
         ),
         _pillButton(
           context,
