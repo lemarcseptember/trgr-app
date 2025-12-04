@@ -38,6 +38,12 @@ class _RecentExecsPageState extends State<RecentExecsPage> {
           _executions = executions
               .map((json) => RecentExecution.fromJson(json))
               .toList();
+          // Debug: print parsed executions to verify jobStatus and message
+          for (var e in _executions) {
+            print(
+              'Parsed execution -> name=${e.jobName} status=${e.jobStatus} message=${e.message}',
+            );
+          }
           _loading = false;
         });
       } else {
@@ -95,15 +101,24 @@ class _RecentExecsPageState extends State<RecentExecsPage> {
                 final exec = _executions[index];
 
                 Color statusColor;
-                switch (exec.jobStatus) {
-                  case "Success":
-                    statusColor = Colors.green;
-                    break;
-                  case "Failure":
-                    statusColor = Colors.red;
-                    break;
-                  default:
-                    statusColor = Colors.grey;
+                // Normalize and infer status robustly
+                final statusLower = exec.jobStatus.toLowerCase();
+                if (statusLower.contains('success') ||
+                    statusLower == 'true' ||
+                    statusLower == 'ok') {
+                  statusColor = Colors.green;
+                } else if (statusLower.contains('fail') ||
+                    statusLower.contains('error') ||
+                    statusLower == 'false' ||
+                    statusLower.contains('unhandled')) {
+                  statusColor = Colors.red;
+                } else if (exec.message != null &&
+                    (exec.message!['errorMessage'] != null ||
+                        exec.message!['errorType'] != null)) {
+                  // If payload contains an error, mark as failure
+                  statusColor = Colors.red;
+                } else {
+                  statusColor = Colors.grey;
                 }
 
                 return Container(
@@ -143,7 +158,7 @@ class _RecentExecsPageState extends State<RecentExecsPage> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                exec.jobName ?? "Unknown Job",
+                                exec.jobName,
                                 style: const TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.bold,

@@ -22,6 +22,7 @@ class TriggerLambdasState extends State<TriggerPage> {
   List<Map<String, dynamic>>? _filteredResult = [];
   final Map<String, String> _triggerStatus = {};
   final TextEditingController _searchController = TextEditingController();
+  final FocusNode _searchFocusNode = FocusNode();
   bool _isLoading = true; // Tracks fetching jobs
 
   @override
@@ -29,11 +30,16 @@ class TriggerLambdasState extends State<TriggerPage> {
     super.initState();
     ListLambdas();
     _searchController.addListener(_filterJobs);
+    // Ensure the search field does not hold an active input connection on first build
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _searchFocusNode.unfocus();
+    });
   }
 
   @override
   void dispose() {
     _searchController.dispose();
+    _searchFocusNode.dispose();
     super.dispose();
   }
 
@@ -105,6 +111,7 @@ class TriggerLambdasState extends State<TriggerPage> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20.0),
               child: TextField(
+                focusNode: _searchFocusNode,
                 controller: _searchController,
                 decoration: InputDecoration(
                   hintText: "Search jobs...",
@@ -242,9 +249,12 @@ class TriggerLambdasState extends State<TriggerPage> {
 
                                           if (!mounted) return;
 
+                                          final wasSuccess =
+                                              res.success == true;
+
                                           setState(() {
                                             _triggerStatus[functionName] =
-                                                res.statusCode == 200
+                                                wasSuccess
                                                 ? 'Success'
                                                 : 'Failure';
                                           });
@@ -257,9 +267,13 @@ class TriggerLambdasState extends State<TriggerPage> {
                                                 duration: const Duration(
                                                   seconds: 10,
                                                 ),
-                                                backgroundColor: Colors.green,
+                                                backgroundColor: wasSuccess
+                                                    ? Colors.green
+                                                    : Colors.red,
                                                 content: Text(
-                                                  'Success: \'${res.functionName}\' returned: \n${res.message ?? "Done"}',
+                                                  wasSuccess
+                                                      ? 'Success: \'${res.functionName}\' returned: \n${res.message ?? "Done"}'
+                                                      : 'Failure: \'${res.functionName}\' returned: \n${res.message ?? res.error ?? "Check logs"}',
                                                 ),
                                               ),
                                             );
